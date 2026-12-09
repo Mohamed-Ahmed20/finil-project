@@ -1,0 +1,378 @@
+<DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard · DeepCheck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="icon" href="/IMG/icon.png">
+    <link rel="stylesheet" href="../CSS/dash.css">
+    <link rel="stylesheet" href="../CSS/dash-dark.css">
+</head>
+
+<body class="dash">
+
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-scan" viewBox="0 0 24 24">
+            <path
+                d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" />
+        </symbol>
+        <symbol id="i-history" viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+            <path d="M12 16V4M7 9l5-5 5 5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+        </symbol>
+        <symbol id="i-out" viewBox="0 0 24 24">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+        </symbol>
+        <symbol id="i-index" viewBox="0 0 24 24">
+            <path d="M3 11l9-8 9 8M5 10v10h14V10" />
+        </symbol>
+        <symbol id="i-panel" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <path d="M9 4v16" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="M5 12l5 5 9-10" />
+        </symbol>
+        <symbol id="i-warn" viewBox="0 0 24 24">
+            <path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01" />
+        </symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24">
+            <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6L6 18" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.3-4.3" />
+        </symbol>
+        <symbol id="i-film" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
+        </symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v6M12 7.5h.01" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+            <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
+            <path d="M9 12l2 2 4-4" />
+        </symbol>
+    </svg>
+
+    <div class="shell">
+
+        <!-- ===== Sidebar ===== -->
+        <aside class="side" id="side" aria-label="Main navigation">
+            <div class="side-head">
+                <a class="logo" href="index.html"><img class="logo-img" src="../IMG/icon.png" alt=""><span
+                        class="logo-text">DeepCheck</span></a>
+                <button class="icon-btn side-x" id="side-close" type="button" aria-label="Close sidebar"
+                    aria-controls="side"><svg class="i" aria-hidden="true">
+                        <use href="#i-x" />
+                    </svg></button>
+            </div>
+
+            <p class="side-label">Workspace</p>
+            <nav class="side-nav">
+                <a class="nav-item" href="#analyze" data-nav="analyze"><svg class="i">
+                        <use href="#i-scan" />
+                    </svg><span class="nav-t">Analyze</span></a>
+                <a class="nav-item" href="#history" data-nav="history"><svg class="i">
+                        <use href="#i-history" />
+                    </svg><span class="nav-t">History</span></a>
+            </nav>
+
+            <p class="side-label">Account</p>
+            <nav class="side-nav">
+                <a class="nav-item" href="profile.html"><svg class="i">
+                        <use href="#i-user" />
+                    </svg><span class="nav-t">Profile</span></a>
+                <a class="nav-item" href="support.html"><svg class="i">
+                        <use href="#i-help" />
+                    </svg><span class="nav-t">Support</span></a>
+            </nav>
+
+            <p class="side-label">Explore</p>
+            <nav class="side-nav">
+                <a class="nav-item" href="index.html"><svg class="i">
+                        <use href="#i-index" />
+                    </svg><span class="nav-t">Home</span></a>
+                <a class="nav-item" href="about.html"><svg class="i">
+                        <use href="#i-info" />
+                    </svg><span class="nav-t">About</span></a>
+            </nav>
+
+            <div class="side-foot">
+                <a class="user" href="profile.html">
+                    <span class="avatar" id="u-av" aria-hidden="true">U</span>
+                    <div style="min-width:0"><b id="u-name">Your name</b><span id="u-mail">you@example.com</span></div>
+                </a>
+                <a class="side-link" href="auth.html#login"><svg class="i">
+                        <use href="#i-out" />
+                    </svg><span class="nav-t">Log out</span></a>
+            </div>
+        </aside>
+        <div class="scrim" id="scrim"></div>
+
+        <!-- ===== Workspace ===== -->
+        <main class="main">
+            <header class="top" id="top">
+                <button class="burger" id="burger" type="button" aria-label="Open sidebar" aria-controls="side"
+                    aria-expanded="false"><img src="/IMG/icon.png" alt=""></button>
+                <div>
+                    <h1 id="title">Analyze a video</h1>
+                    <p id="sub">Upload a video and check if it is real or AI-generated.</p>
+                </div>
+            </header>
+
+            <div class="wrap">
+                <!-- ===== View: Analyze ===== -->
+                <div class="view" id="view-analyze">
+                    <div class="cols">
+
+                        <section class="box" aria-labelledby="an-h">
+                            <div class="box-head">
+                                <h2 id="an-h">New scan</h2>
+                            </div>
+
+                            <div class="an" id="an" data-state="idle">
+
+                                <!-- idle -->
+                                <div class="st st-idle">
+                                    <input class="sr-only" type="file" id="file" accept="video/*">
+                                    <div class="drop" id="drop" role="button" tabindex="0"
+                                        aria-label="Choose a video file">
+                                        <span class="drop-ic"><svg class="i">
+                                                <use href="#i-upload" />
+                                            </svg></span>
+                                        <strong>Drag and drop a video here</strong>
+                                        <span>We'll check if it looks real or AI-generated</span>
+                                        <span class="drop-btn">Choose video</span>
+                                    </div>
+                                    <ul class="lim">
+                                        <li><svg class="i">
+                                                <use href="#i-film" />
+                                            </svg><span><b>MP4, MOV, WebM</b>Formats</span></li>
+                                        <li><svg class="i">
+                                                <use href="#i-upload" />
+                                            </svg><span><b>100 MB</b>Max size</span></li>
+                                        <li><svg class="i">
+                                                <use href="#i-scan" />
+                                            </svg><span><b>5 minutes</b>Max length</span></li>
+                                    </ul>
+                                    <p class="msg-err" id="err" role="alert" hidden><svg class="i">
+                                            <use href="#i-warn" />
+                                        </svg><span id="err-t"></span></p>
+                                </div>
+
+                                <!-- ready -->
+                                <div class="st st-ready">
+                                    <div class="prev">
+                                        <video id="pv" controls muted playsinline></video>
+                                        <dl class="meta">
+                                            <dt>File</dt>
+                                            <dd id="m-name">-</dd>
+                                            <dt>Size</dt>
+                                            <dd id="m-size">-</dd>
+                                            <dt>Length</dt>
+                                            <dd id="m-dur">-</dd>
+                                            <dt>Resolution</dt>
+                                            <dd id="m-res">-</dd>
+                                            <dt>Format</dt>
+                                            <dd id="m-fmt">-</dd>
+                                        </dl>
+                                    </div>
+                                    <div class="actions">
+                                        <button class="b main" id="go" type="button">Start analysis</button>
+                                        <button class="b line" id="swap" type="button">Choose another video</button>
+                                    </div>
+                                    <p class="note" id="demo-note" hidden>Demo mode: results are simulated until the
+                                        analysis backend is connected.</p>
+                                </div>
+
+                                <!-- running -->
+                                <div class="st st-run" aria-live="polite">
+                                    <div class="run-head"><b id="r-name">video.mp4</b><span id="r-pct">0%</span></div>
+                                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                                        aria-valuenow="0"><i id="bar"></i></div>
+                                    <ol class="stages" id="stages">
+                                        <li><span class="dot"><svg class="i">
+                                                    <use href="#i-check" />
+                                                </svg></span>Uploading video</li>
+                                        <li><span class="dot"><svg class="i">
+                                                    <use href="#i-check" />
+                                                </svg></span>Running detection model</li>
+                                        <li><span class="dot"><svg class="i">
+                                                    <use href="#i-check" />
+                                                </svg></span>Preparing result</li>
+                                    </ol>
+                                    <div class="actions"><button class="b line" id="cancel"
+                                            type="button">Cancel</button></div>
+                                </div>
+
+                                <!-- done -->
+                                <div class="st st-done">
+                                    <div id="res-box"></div>
+                                    <div class="actions">
+                                        <button class="b main" id="again" type="button">Analyze another video</button>
+                                        <a class="b line" href="#history">View history</a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <aside class="stack">
+                            <section class="box tips" aria-labelledby="tips-h">
+                                <div class="box-head">
+                                    <h2 id="tips-h"><svg class="i">
+                                            <use href="#i-bulb" />
+                                        </svg>For better results</h2>
+                                </div>
+                                <ul class="tip-list">
+                                    <li><span class="tip-ic"><svg class="i">
+                                                <use href="#i-eye" />
+                                            </svg></span>
+                                        <div><b>Clear face</b><span>The face should be visible and well lit.</span>
+                                        </div>
+                                    </li>
+                                    <li><span class="tip-ic"><svg class="i">
+                                                <use href="#i-film" />
+                                            </svg></span>
+                                        <div><b>Original quality</b><span>Re-compressed copies hide the signs we look
+                                                for.</span></div>
+                                    </li>
+                                    <li><span class="tip-ic"><svg class="i">
+                                                <use href="#i-warn" />
+                                            </svg></span>
+                                        <div><b>Not a final verdict</b><span>Low confidence results need a human
+                                                check.</span></div>
+                                    </li>
+                                </ul>
+                                <a class="tips-more" href="index.html#limits">Limits and responsible use</a>
+                            </section>
+
+                            <section class="box" aria-labelledby="rc-h">
+                                <div class="box-head">
+                                    <h2 id="rc-h">Recent scans</h2><a href="#history">View all</a>
+                                </div>
+                                <ul class="recent" id="recent"></ul>
+                                <p class="empty-mini" id="recent-empty">No scans yet.</p>
+                            </section>
+                        </aside>
+
+                    </div>
+                </div>
+
+                <!-- ===== View: History ===== -->
+                <div class="view" id="view-history" hidden>
+                    <div class="tools">
+                        <div class="search">
+                            <svg class="i">
+                                <use href="#i-search" />
+                            </svg>
+                            <label class="sr-only" for="q">Search scans</label>
+                            <input type="search" id="q" placeholder="Search by file name" autocomplete="off">
+                        </div>
+                        <div class="seg" id="seg" role="group" aria-label="Filter by result">
+                            <button type="button" data-f="all" aria-pressed="true">All</button>
+                            <button type="button" data-f="real" aria-pressed="false">Real</button>
+                            <button type="button" data-f="fake" aria-pressed="false">Fake</button>
+                        </div>
+                        <div class="sel">
+                            <label class="sr-only" for="sort">Sort</label>
+                            <select id="sort">
+                                <option value="new">Newest first</option>
+                                <option value="old">Oldest first</option>
+                                <option value="high">Highest confidence</option>
+                                <option value="low">Lowest confidence</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="count" id="count" aria-live="polite"></p>
+
+                    <div class="hhead" id="hhead" aria-hidden="true">
+                        <span>Video</span><span>Length</span><span>Result</span><span>Confidence</span><span></span>
+                    </div>
+                    <ul class="hlist" id="hlist"></ul>
+
+                    <div class="empty" id="empty" hidden>
+                        <img id="empty-img" alt="">
+                        <h2>No scans found</h2>
+                        <p>Scans you run will show up here. Try another search or filter, or analyze a new video.</p>
+                        <a class="b main" href="#analyze">Analyze a video</a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== Detail dialog ===== -->
+    <dialog class="dlg" id="dlg-detail" aria-labelledby="d-name">
+        <div class="dlg-head">
+            <div>
+                <h2 id="d-name"></h2>
+                <p id="d-date"></p>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Close"><svg class="i">
+                    <use href="#i-x" />
+                </svg></button>
+        </div>
+        <div class="dlg-body" id="d-body"></div>
+        <div class="dlg-foot">
+            <button class="b line" type="button" id="d-del"><svg class="i">
+                    <use href="#i-trash" />
+                </svg>Delete</button>
+            <div class="grp"><button class="b main" type="button" data-close>Close</button></div>
+        </div>
+    </dialog>
+
+    <!-- ===== Delete confirm ===== -->
+    <dialog class="dlg dlg-sm" id="dlg-del" aria-labelledby="del-h">
+        <div class="dlg-head">
+            <h2 id="del-h">Delete this scan?</h2>
+        </div>
+        <div class="dlg-body">
+            <p>This removes the scan from your history. You can't undo it.</p>
+        </div>
+        <div class="dlg-foot">
+            <button class="b line" type="button" data-close>Cancel</button>
+            <button class="b danger" type="button" id="del-ok">Delete</button>
+        </div>
+    </dialog>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script src="../JS/dash.js"></script>
+
+</body>
+
+</html>

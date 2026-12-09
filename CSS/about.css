@@ -1,0 +1,310 @@
+
+.about-wrap {
+    padding-top: 20px;
+}
+
+/* Our Project */
+
+.our-project {
+    min-height: 380px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 50px 65px;
+    border-radius: 22px;
+    margin-bottom: 55px;
+
+    background:
+        radial-gradient(50% 70% at 85% 15%, rgba(61, 214, 196, 0.35), transparent 70%),
+        radial-gradient(40% 60% at 5% 100%, rgba(61, 214, 196, 0.15), transparent 70%),
+        #0a1116;
+}
+
+.our-project .content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    max-width: 600px;
+}
+
+.our-project .ques {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.our-project .des {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #c3d0d3;
+}
+
+/* General Sections */
+
+.what-we-do,
+.How-it-work,
+.Meet-our-team,
+.Get-in-touch {
+    margin: 50px 0;
+}
+
+.what-we-do h2,
+.How-it-work h2,
+.Meet-our-team h2,
+.Get-in-touch h2 {
+    color: var(--text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+/* What We Do */
+
+.what-we-do .contant {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+}
+
+.what-we-do .desc {
+    display: flex;
+    align-items: center;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.what-we-do .desc p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.what-we-do .divid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.what-we-do .result-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.what-we-do .result-card h4 {
+    color: var(--text);
+    font-size: 14px;
+    margin: 0;
+}
+
+.what-we-do .result-card p {
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.p-real {
+    background: rgba(56, 214, 196, .14);
+    color: #38D6C4;
+}
+
+.p-fake {
+    background: rgba(255, 107, 120, .14);
+    color: #FF6B78;
+}
+
+.p-prec {
+    background: var(--field);
+    color: var(--text);
+}
+
+/* How It Works */
+
+.How-it-work .box {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.How-it-work .uplode {
+    padding: 23px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: transform .3s, border-color .3s;
+}
+
+.How-it-work .uplode:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+}
+
+.How-it-work .num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    color: var(--ink);
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.How-it-work .uplode h4 {
+    color: var(--text);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.How-it-work .box-p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Team */
+
+.Meet-our-team .box {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.Meet-our-team .group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: transform .3s, border-color .3s;
+}
+
+.Meet-our-team .group:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.Meet-our-team .group h3 {
+    color: var(--accent);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.Meet-our-team .group h5 {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Get In Touch */
+
+.Get-in-touch .content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    border-radius: 18px;
+
+    background:
+        radial-gradient(60% 100% at 90% 0%, rgba(61, 214, 196, 0.4), transparent 70%),
+        #0a1116;
+}
+
+.Get-in-touch .content p {
+    max-width: 600px;
+    color: #c3d0d3;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.Get-in-touch .content p span {
+    display: inline-block;
+    color: var(--accent);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.Get-in-touch .support-btn {
+    display: inline-block;
+    padding: 13px 23px;
+    background: var(--accent);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform .2s, opacity .2s;
+}
+
+.Get-in-touch .support-btn:hover {
+    transform: translateY(-3px);
+    opacity: .9;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .How-it-work .box {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .what-we-do .contant {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .our-project {
+        min-height: 320px;
+        padding: 30px;
+    }
+
+    .Meet-our-team .box {
+        grid-template-columns: 1fr;
+    }
+
+    .Get-in-touch .content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .Get-in-touch .content .support-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .How-it-work .box {
+        grid-template-columns: 1fr;
+    }
+
+    .our-project {
+        padding: 25px;
+    }
+
+    .what-we-do .desc {
+        padding: 20px;
+    }
+}

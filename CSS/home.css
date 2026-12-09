@@ -1,0 +1,2051 @@
+/* ========== home.css: Landing page only (loads after style.css) ========== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--page);
+}
+
+section {
+    scroll-margin-top: 72px;
+}
+
+/* ---------- Top bar ---------- */
+.top {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+    padding: 0 clamp(16px, 4vw, 48px);
+    color: #fff;
+    transition: background .2s, box-shadow .2s;
+}
+
+.top.solid {
+    background: rgba(10, 16, 26, .94);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+.nav {
+    display: flex;
+    gap: 6px;
+}
+
+.nav a {
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: rgba(255, 255, 255, .75);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .12s ease-out, color .12s ease-out;
+}
+
+.nav a:hover {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ---------- Buttons ---------- */
+.b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: box-shadow .15s ease-out, background .15s ease-out;
+}
+
+.b.main {
+    background: var(--accent);
+    color: var(--ink);
+}
+
+.b.main:hover {
+    box-shadow: 0 6px 18px rgba(56, 214, 196, .35);
+}
+
+.b.ghost {
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, .28);
+}
+
+.b.ghost:hover {
+    background: rgba(255, 255, 255, .08);
+}
+
+.b.sm {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 14px;
+}
+
+.b:focus-visible,
+.nav a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ---------- Hero: full-width video ---------- */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    padding: 110px clamp(20px, 6vw, 96px) 80px;
+    color: #fff;
+    background: radial-gradient(circle at 70% 50%, #10222a, #0A0A0B 70%);
+}
+
+.hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 50%;
+    opacity: 0;
+    transition: opacity .8s ease;
+    pointer-events: none;
+}
+
+.hero video.ready {
+    opacity: 1;
+}
+
+/* dark side for the text + soft fade at the bottom */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero-in {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6.2vw, 72px);
+    line-height: 1.03;
+    margin-bottom: 18px;
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.hero p {
+    max-width: 460px;
+    margin-bottom: 30px;
+    font-size: clamp(16px, 1.5vw, 19px);
+    opacity: .85;
+}
+
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cta .b {
+    height: 50px;
+    padding: 0 28px;
+}
+
+.scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 44px;
+    z-index: 2;
+    width: 24px;
+    height: 38px;
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-radius: 14px;
+    transform: translateX(-50%);
+}
+
+.scroll::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 7px;
+    width: 3px;
+    height: 7px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: translateX(-50%);
+    animation: wheel 1.8s ease-in-out infinite;
+}
+
+@keyframes wheel {
+    50% {
+        transform: translate(-50%, 10px);
+        opacity: .3;
+    }
+}
+
+/* ---------- Content sections ---------- */
+.sec {
+    position: relative;
+    z-index: 1;
+    margin: -22px 0 0;
+    padding: 88px max(24px, calc((100% - 1032px) / 2)) 110px;
+    border-radius: 22px 22px 0 0;
+    background: var(--page);
+    box-shadow: 0 -14px 40px rgba(14, 20, 32, .10);
+}
+
+/* light after light: a slightly darker tint so the sheet edge shows */
+#limits {
+    background: color-mix(in srgb, var(--page) 93%, #0E1420);
+}
+
+#who,
+#limits,
+#faq {
+    padding-bottom: 56px;
+}
+
+.sec h2 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.sec>p {
+    max-width: 520px;
+    margin-bottom: 36px;
+    font-size: 17px;
+    color: var(--muted);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.c {
+    padding: 28px 24px;
+    background: #fff;
+    border: 1px solid rgba(14, 20, 32, .06);
+    border-radius: 22px;
+    box-shadow: 0 1px 2px rgba(14, 20, 32, .04), 0 14px 34px rgba(14, 20, 32, .07);
+    /* only the transform animates (the shadow stays as it is), so the browser can move the card on the GPU
+       without re-drawing its text on every frame = smooth */
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* a small scale (the gap between cards is 20px, so neighbours are never touched) */
+.c:hover {
+    z-index: 1;
+    transform: scale(1.025);
+}
+
+.c h3 {
+    margin-bottom: 6px;
+    font: 700 19px 'Space Grotesk', sans-serif;
+}
+
+.c p {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.num,
+.ic {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: var(--ink);
+    font: 700 18px 'Space Grotesk', sans-serif;
+}
+
+.ic svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    position: relative;
+    z-index: 1;
+    margin-top: -22px;
+    padding: 64px max(24px, calc((100% - 1032px) / 2)) 28px;
+    border-radius: 22px 22px 0 0;
+    background: #0A101A;
+    color: rgba(255, 255, 255, .7);
+    font-size: 14px;
+}
+
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, .6);
+        pointer-events: none;
+    }
+
+    .hero {
+        align-items: flex-end;
+        padding-bottom: 96px;
+    }
+
+    .hero video {
+        object-position: 60% 30%;
+    }
+}
+
+@media (max-width: 420px) {
+    .actions .ghost {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroll::after {
+        animation: none;
+    }
+}
+
+/* ========== home-extra: scan animations + new sections ========== */
+
+:root {
+    --bad: #ff5d6c;
+    --amber: #FFB454;
+    /* third color: honest caveats (limits, demo notes) */
+}
+
+/* the script adds .off to the hero when it is scrolled out of view */
+.hero.off,
+.hero.off *,
+.hero.off *::before,
+.hero.off *::after {
+    animation-play-state: paused !important;
+}
+
+/* ---------- Hero: grid + sweeping scan line ---------- */
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(56, 214, 196, .09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 214, 196, .09) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(circle at 70% 50%, #000, transparent 65%);
+    mask-image: radial-gradient(circle at 70% 50%, #000, transparent 65%);
+    animation: gridmove 12s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes gridmove {
+    to {
+        background-position: 0 48px, 0 0;
+    }
+}
+
+.hero-sweep {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 140px;
+    background: linear-gradient(180deg, transparent, rgba(56, 214, 196, .14));
+    border-bottom: 2px solid rgba(56, 214, 196, .7);
+    box-shadow: 0 8px 30px rgba(56, 214, 196, .35);
+    animation: sweep 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes sweep {
+    from {
+        transform: translateY(-140px);
+    }
+
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* ---------- Hero: live scan card ---------- */
+.hero-demo {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: clamp(20px, 7vw, 110px);
+    width: clamp(190px, 18vw, 250px);
+    color: #fff;
+    translate: 0 -50%;
+    /* 3D tilt: --mx / --my (-1 to 1) are set by the script from the mouse position */
+    transform: perspective(900px) rotateX(calc(var(--my, 0) * -12deg)) rotateY(calc(var(--mx, 0) * 14deg));
+    transform-style: preserve-3d;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% {
+        translate: 0 calc(-50% - 12px);
+    }
+}
+
+.frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(56, 214, 196, .3);
+    background: linear-gradient(160deg, rgba(20, 32, 48, .85), rgba(10, 16, 26, .92));
+    box-shadow: calc(var(--mx, 0) * -22px) calc(30px + var(--my, 0) * -14px) 80px rgba(0, 0, 0, .5);
+}
+
+/* ---------- 3D: depth layers, parallax and glare ---------- */
+.hero-demo .verdict {
+    translate: 0 0 26px;
+}
+
+.hero-demo .chip {
+    translate: 0 0 52px;
+}
+
+/* the face sits a little "behind the glass": it slides against the tilt */
+.frame .face,
+.frame .nodes {
+    translate: calc(var(--mx, 0) * -7px) calc(var(--my, 0) * -5px);
+}
+
+/* soft light that follows the mouse */
+.frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at calc(50% + var(--mx, 0) * 45%) calc(50% + var(--my, 0) * 45%), rgba(255, 255, 255, .13), transparent 55%);
+    opacity: var(--hov, 0);
+    transition: opacity .3s;
+    pointer-events: none;
+}
+
+/* ---------- Face art (SVG) + scan ----------
+   Layers inside .frame / .scan-view, bottom to top:
+   .face   dim copy of the art (always there)
+   .lit    bright copy, visible only around the beam (a mask that follows --p)
+   .nodes  one ring + dot per landmark, they glow when the beam is close
+   .beam   the scan line
+
+   Everything is driven by ONE number, --p = beam position (0 top, 1 bottom).
+   The line, the light and the dots all read it, so they can never get out of step.
+   --T   time of one pass, top to bottom
+   --ft  where the art starts, as a fraction of the box height
+   --fh  how tall the art is, as a fraction of the box height  */
+@property --p {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: -1;
+    /* -1 = beam parked above the box: nothing lit, nothing visible */
+}
+
+.frame,
+.scan-view {
+    --T: 3.6s;
+    --ft: .151;
+    --fh: .849;
+}
+
+.scan-view {
+    --T: 2.1s;
+    /* demo: down + up = 2 x 2.1s = 4.2s = 600ms x 7 (6 steps + the result) in the script */
+    --ft: .04;
+    --fh: .96;
+}
+
+.face,
+.nodes {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0 auto;
+    aspect-ratio: 1930 / 2048;
+    overflow: visible;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.frame .face,
+.frame .nodes {
+    width: 100%;
+    height: auto;
+}
+
+.scan-view .face,
+.scan-view .nodes {
+    width: auto;
+    height: 96%;
+}
+
+.face {
+    opacity: .3;
+}
+
+.lit {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.lit .face {
+    opacity: 1;
+}
+
+/* hero: a soft band of light that rides the beam up and down */
+.frame .lit,
+.scan-view .lit {
+    -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--p) * 100% - 30%), #000 calc(var(--p) * 100%), transparent calc(var(--p) * 100% + 30%));
+    mask-image: linear-gradient(180deg, transparent calc(var(--p) * 100% - 30%), #000 calc(var(--p) * 100%), transparent calc(var(--p) * 100% + 30%));
+}
+
+/* face detection box: wraps the landmarks */
+.bbox {
+    position: absolute;
+    inset: 11% 9% 8% 13%;
+    border: 1.5px dashed var(--accent);
+    border-radius: 8px;
+    animation: box 4s ease-in-out infinite;
+    transition: border-color .3s;
+}
+
+.bbox span {
+    position: absolute;
+    left: -1px;
+    top: -22px;
+    padding: 2px 8px;
+    border-radius: 6px 6px 0 0;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .3s;
+}
+
+@keyframes box {
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* scan line: its position is just --p */
+.beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--p) * (100% - 2px));
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 18px 4px rgba(56, 214, 196, .6);
+    transition: opacity .4s;
+}
+
+.beam::before,
+.beam::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 48px;
+}
+
+.beam::before {
+    bottom: 2px;
+    background: linear-gradient(180deg, transparent, rgba(56, 214, 196, .16));
+}
+
+.beam::after {
+    top: 2px;
+    background: linear-gradient(0deg, transparent, rgba(56, 214, 196, .16));
+}
+
+/* the only animation of the scan: --p goes 0 to 1 */
+@keyframes scan {
+    from {
+        --p: 0;
+    }
+
+    to {
+        --p: 1;
+    }
+}
+
+/* landmarks: the closer the beam, the brighter the dot, and the ring tightens onto it.
+   --f = height of the dot in the box, --g = glow (0 far, 1 beam right on it) */
+.node {
+    --f: calc(var(--ft) + var(--y) * var(--fh));
+    --g: clamp(0, calc(1 - max(var(--f) - var(--p), var(--p) - var(--f)) / .14), 1);
+    transition: opacity .4s;
+}
+
+.node circle {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.node .ring {
+    fill: none;
+    stroke: var(--ring, var(--accent));
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+    opacity: var(--g);
+    transform: scale(calc(.7 + (1 - var(--g)) * 1.5));
+}
+
+.node .core {
+    fill: var(--flash, #e8fffb);
+    opacity: calc(var(--g) * var(--g) * .9);
+}
+
+/* hero card: runs by itself, down and back up, forever
+   (the .go class is added by the script once the landmarks exist) */
+.hero-demo.go .frame {
+    animation: scan var(--T) ease-in-out infinite alternate;
+}
+
+/* manipulated = everything turns red */
+.hero-demo.fake,
+.scanner.fake {
+    --ring: var(--bad);
+    --flash: #ffe1e4;
+}
+
+.hero-demo.fake .face,
+.scanner.fake .face {
+    filter: hue-rotate(182deg) saturate(1.5);
+}
+
+.hero-demo.fake .bbox {
+    border-color: var(--bad);
+}
+
+.hero-demo.fake .bbox span {
+    background: var(--bad);
+}
+
+.verdict {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    background: rgba(10, 16, 26, .82);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.verdict .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px currentColor;
+    color: var(--accent);
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+.verdict em {
+    margin-left: auto;
+    font-style: normal;
+    color: var(--accent);
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+.hero-demo.fake .verdict .dot {
+    background: var(--bad);
+    color: var(--bad);
+}
+
+.hero-demo.fake .verdict em {
+    color: var(--bad);
+}
+
+.chip {
+    position: absolute;
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(10, 16, 26, .88);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    animation: float2 5s ease-in-out infinite;
+}
+
+.chip.k1 {
+    left: -52px;
+    top: 16%;
+}
+
+.chip.k2 {
+    right: -24px;
+    bottom: 26%;
+    animation-delay: -2.5s;
+}
+
+@keyframes float2 {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ---------- Card hover scan ---------- */
+.c {
+    position: relative;
+    overflow: hidden;
+}
+
+.c::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent calc(100% - 14px), rgba(56, 214, 196, .22) calc(100% - 2px), var(--accent) calc(100% - 2px));
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.c:hover::after {
+    opacity: 1;
+    animation: cardscan 1.1s ease-in-out;
+}
+
+@keyframes cardscan {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Interactive demo ---------- */
+.demo {
+    position: relative;
+    z-index: 1;
+    margin-top: -22px;
+    padding: 64px 24px 88px;
+    color: #fff;
+    /* dark sheet that sits on top of the section above it */
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -14px 40px rgba(14, 20, 32, .10);
+    background:
+        radial-gradient(circle at 80% 20%, rgba(56, 214, 196, .18), transparent 55%),
+        #0A101A;
+}
+
+.demo-in {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.demo h2 {
+    margin-bottom: 12px;
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.1;
+}
+
+.demo-txt p {
+    max-width: 440px;
+    margin-bottom: 24px;
+    opacity: .8;
+}
+
+.demo-txt .note {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--amber);
+    opacity: .85;
+}
+
+.demo .b {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.demo .b:disabled {
+    opacity: .6;
+    cursor: progress;
+}
+
+.scanner {
+    padding: 14px;
+    border: 1px solid rgba(56, 214, 196, .25);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .03);
+}
+
+.scan-view {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .06);
+    background: #0d1522;
+}
+
+.scan-view .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(56, 214, 196, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 214, 196, .08) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+/* demo: nothing moves until the button is pressed, then the beam goes down and back up */
+.scanner.run .scan-view {
+    animation: scan var(--T) ease-in-out 2 alternate both;
+}
+
+/* finished: the whole face fades to lit (teal = real, red = manipulated), beam and dots fade out */
+.scanner.done .scan-view {
+    --p: 0;
+}
+
+.scanner.done .lit {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: litin .6s ease-out;
+}
+
+.scanner.done .beam,
+.scanner.done .node {
+    opacity: 0;
+}
+
+@keyframes litin {
+    from {
+        opacity: 0;
+    }
+}
+
+.bar {
+    height: 6px;
+    margin: 12px 0 10px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .1);
+}
+
+.bar i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--accent);
+    transition: width .5s;
+}
+
+.log {
+    min-height: 144px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, .75);
+}
+
+.log li {
+    padding: 2px 0;
+    line-height: 20px;
+    animation: login .3s ease-out;
+}
+
+.log li::before {
+    content: "✓";
+    margin-right: 8px;
+    color: var(--accent);
+}
+
+@keyframes login {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+}
+
+.result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 10px 16px;
+    /* always in the layout (just invisible), so the section never changes height */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .3s, visibility .3s;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 214, 196, .4);
+    background: rgba(56, 214, 196, .12);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.result.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.result.fake {
+    border-color: rgba(255, 93, 108, .45);
+    background: rgba(255, 93, 108, .12);
+    color: var(--bad);
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+    max-width: 760px;
+}
+
+.faq details {
+    margin-bottom: 12px;
+    padding: 18px 22px;
+    border: 1px solid rgba(14, 20, 32, .08);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    color: var(--teal);
+    font-size: 22px;
+    line-height: 1;
+    transition: transform .25s;
+}
+
+.faq details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq details p {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.faq summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+/* ---------- Scroll reveal (classes are added by the script) ---------- */
+.reveal {
+    opacity: 0;
+    translate: 0 26px;
+    transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.reveal.in {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.c.reveal {
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: 0s, calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms);
+}
+
+/* ---------- Under the hood: scroll-driven pipeline ----------
+   --sh / --sp = height and top padding of one step (the connector line is positioned from them) */
+.pipe {
+    --sh: 58vh;
+    --sp: 6vh;
+    position: relative;
+    z-index: 1;
+    margin-top: -22px;
+    padding: 88px 24px 118px;
+    color: #fff;
+    /* dark sheet that sits on top of the section above it
+       (no overflow:hidden here, it would break the sticky stage) */
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -14px 40px rgba(14, 20, 32, .10);
+    background:
+        radial-gradient(circle at 12% 8%, rgba(56, 214, 196, .16), transparent 55%),
+        #0A101A;
+}
+
+.pipe-head {
+    max-width: 1080px;
+    margin: 0 auto 36px;
+}
+
+.pipe-head h2 {
+    margin-bottom: 10px;
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.1;
+}
+
+.pipe-head p {
+    max-width: 520px;
+    font-size: 17px;
+    opacity: .75;
+}
+
+.pipe-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 56px;
+    align-items: start;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.pipe-steps {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* vertical connector: grey track + teal fill that follows the active step */
+.pipe-steps::before,
+.pipe-steps::after {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: calc(var(--sp) + 22px);
+    width: 2px;
+    border-radius: 2px;
+}
+
+.pipe-steps::before {
+    bottom: calc(var(--sh) - var(--sp) - 22px);
+    background: rgba(255, 255, 255, .1);
+}
+
+.pipe-steps::after {
+    height: calc(var(--prog, 0) * (100% - var(--sh)));
+    background: var(--accent);
+    transition: height .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.pstep {
+    display: flex;
+    gap: 18px;
+    min-height: var(--sh);
+    padding-top: var(--sp);
+    cursor: pointer;
+    opacity: .35;
+    transition: opacity .4s;
+}
+
+.pstep.done {
+    opacity: .6;
+}
+
+.pstep.on {
+    opacity: 1;
+}
+
+.pstep:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+.pn {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid rgba(255, 255, 255, .22);
+    border-radius: 12px;
+    background: #0A101A;
+    font: 700 15px 'Space Grotesk', sans-serif;
+    transition: background .3s, color .3s, border-color .3s, box-shadow .3s;
+}
+
+.pstep.done .pn {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.pstep.on .pn {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--ink);
+    box-shadow: 0 0 0 6px rgba(56, 214, 196, .16);
+}
+
+.pbody h3 {
+    margin: 8px 0 6px;
+    font: 700 22px 'Space Grotesk', sans-serif;
+}
+
+.pbody p {
+    max-width: 420px;
+    margin: 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, .78);
+}
+
+.ptag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 3px 11px;
+    border: 1px solid rgba(56, 214, 196, .35);
+    border-radius: 99px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* the stage: stays in view while the steps scroll */
+.pipe-stage {
+    position: sticky;
+    top: max(84px, calc(50vh - 230px));
+}
+
+.stage-card {
+    padding: 14px 16px 12px;
+    border: 1px solid rgba(56, 214, 196, .25);
+    border-radius: 22px;
+    background: #0d1522;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+}
+
+.stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stage-tag {
+    color: var(--accent);
+}
+
+.stage-note {
+    color: var(--amber);
+    opacity: .75;
+}
+
+.stage-body {
+    position: relative;
+    aspect-ratio: 520 / 380;
+}
+
+.pv {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s, visibility .35s;
+}
+
+.pv.on {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pv svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* ----- shared bits inside the stage drawings ----- */
+.p-t {
+    fill: rgba(255, 255, 255, .78);
+    font: 600 13px Inter, system-ui, sans-serif;
+}
+
+.p-sm {
+    font-size: 11px;
+}
+
+.p-mid {
+    text-anchor: middle;
+}
+
+.p-acc {
+    fill: var(--accent);
+}
+
+.p-bad {
+    fill: var(--bad);
+}
+
+.p-dim {
+    fill: rgba(255, 255, 255, .5);
+}
+
+.p-card {
+    fill: rgba(255, 255, 255, .05);
+    stroke: rgba(255, 255, 255, .18);
+    stroke-width: 1.2;
+}
+
+.p-soft {
+    fill: rgba(56, 214, 196, .16);
+}
+
+.p-accf {
+    fill: var(--accent);
+}
+
+.p-line {
+    fill: none;
+    stroke: rgba(255, 255, 255, .22);
+    stroke-width: 1.5;
+}
+
+.p-grid {
+    stroke: rgba(255, 255, 255, .1);
+    stroke-width: 1;
+}
+
+.p-grid.dash {
+    stroke: rgba(255, 255, 255, .28);
+    stroke-dasharray: 5 5;
+}
+
+.p-track {
+    fill: rgba(255, 255, 255, .1);
+}
+
+.p-fill {
+    fill: var(--accent);
+}
+
+.p-btn {
+    fill: var(--accent);
+}
+
+.p-btn-t {
+    fill: var(--ink);
+    font: 700 15px Inter, system-ui, sans-serif;
+}
+
+.p-pill {
+    fill: rgba(56, 214, 196, .1);
+    stroke: rgba(56, 214, 196, .45);
+}
+
+.p-tagbg {
+    fill: var(--accent);
+}
+
+.p-tag-t {
+    fill: var(--ink);
+    font: 700 11px Inter, system-ui, sans-serif;
+}
+
+.p-thumb {
+    fill: none;
+    stroke: rgba(255, 255, 255, .25);
+    stroke-width: 1.2;
+}
+
+/* ----- step 1: upload ----- */
+.pv.on .v1-tile {
+    animation: p-drop .7s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+.v1-fill {
+    transform-box: fill-box;
+    transform-origin: left center;
+}
+
+.pv.on .v1-fill {
+    animation: p-grow 1.3s .5s ease-in-out backwards;
+}
+
+.pv.on .v1-ok {
+    animation: p-fade .4s 1.8s backwards;
+}
+
+.pv.on .v1-btn {
+    animation: p-rise .5s 2.2s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+/* ----- step 2: sampling ----- */
+.f rect {
+    fill: rgba(255, 255, 255, .06);
+    stroke: rgba(255, 255, 255, .2);
+    stroke-width: 1;
+}
+
+.f circle {
+    fill: rgba(255, 255, 255, .14);
+}
+
+.f.sel {
+    transform: translateY(-16px);
+}
+
+.f.sel rect {
+    fill: rgba(56, 214, 196, .25);
+    stroke: var(--accent);
+}
+
+.f.sel circle {
+    fill: var(--accent);
+}
+
+.pv.on .f.sel {
+    animation: p-pick .5s var(--d) cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+.pv.on .f.sel rect {
+    animation: p-pick-box .5s var(--d) backwards;
+}
+
+.pv.on .fn {
+    animation: p-fade .4s var(--d) backwards;
+}
+
+/* ----- step 3: detect & crop ----- */
+.v3-box {
+    fill: rgba(56, 214, 196, .06);
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 790;
+}
+
+.lm {
+    fill: #fff;
+    stroke: var(--accent);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.pv.on .v3-box {
+    animation: p-draw 1s .2s ease-out backwards;
+}
+
+.pv.on .v3-tag {
+    animation: p-fade .4s .9s backwards;
+}
+
+.pv.on .lm {
+    animation: p-pop .4s var(--d) backwards;
+}
+
+.pv.on .v3-crop {
+    animation: p-slide .7s 1.5s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+/* ----- step 4: XceptionNet + CBAM ----- */
+.ft {
+    fill: var(--accent);
+    fill-opacity: var(--o);
+}
+
+.cb {
+    fill: rgba(56, 214, 196, .45);
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+
+.cb.strong {
+    fill: var(--accent);
+}
+
+.pv.on .ft {
+    animation: p-fade .35s var(--d) backwards;
+}
+
+.pv.on .cb {
+    animation: p-bar 1s 1s cubic-bezier(.3, .8, .2, 1) backwards;
+}
+
+.pv.on .heat {
+    animation: p-fade 1s 1.6s ease-out backwards;
+}
+
+.pv.on .v4-out {
+    animation: p-rise .5s 2.5s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+/* ----- step 5: GRU ----- */
+.gru rect {
+    fill: rgba(56, 214, 196, .12);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+}
+
+.v5-pulse {
+    fill: var(--accent);
+    opacity: 0;
+    filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.pv.on .th {
+    animation: p-fade .4s calc(var(--i) * .15s) backwards;
+}
+
+.pv.on .gru {
+    animation: p-lit .4s calc(.6s + var(--i) * .55s) backwards;
+}
+
+.pv.on .gru rect {
+    animation: p-lit-box .4s calc(.6s + var(--i) * .55s) backwards;
+}
+
+.pv.on .v5-pulse {
+    animation: p-run 2.3s .6s linear both;
+}
+
+.pv.on .v5-out {
+    animation: p-rise .5s 3.2s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+/* ----- step 6: sigmoid (the dot is moved by the script) ----- */
+.curve {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.guide {
+    stroke: rgba(255, 255, 255, .35);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+}
+
+.sdot {
+    fill: #fff;
+    stroke: var(--accent);
+    stroke-width: 3;
+    filter: drop-shadow(0 0 8px var(--accent));
+}
+
+.vpill rect {
+    fill: rgba(56, 214, 196, .14);
+    stroke: var(--accent);
+}
+
+.vpill text {
+    fill: var(--accent);
+    font: 700 14px Inter, system-ui, sans-serif;
+}
+
+.vpill {
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.vpill.show {
+    opacity: 1;
+}
+
+.vpill.fake rect {
+    fill: rgba(255, 93, 108, .14);
+    stroke: var(--bad);
+}
+
+.vpill.fake text {
+    fill: var(--bad);
+}
+
+#sigSvg.fake .curve {
+    stroke: var(--bad);
+}
+
+#sigSvg.fake .sdot {
+    stroke: var(--bad);
+    filter: drop-shadow(0 0 8px var(--bad));
+}
+
+@keyframes p-drop {
+    from {
+        opacity: 0;
+        transform: translateY(-36px);
+    }
+}
+
+@keyframes p-grow {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes p-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes p-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+@keyframes p-pick {
+    from {
+        transform: translateY(0);
+    }
+}
+
+@keyframes p-pick-box {
+    from {
+        fill: rgba(255, 255, 255, .06);
+        stroke: rgba(255, 255, 255, .2);
+    }
+}
+
+@keyframes p-draw {
+    from {
+        stroke-dashoffset: 790;
+    }
+}
+
+@keyframes p-pop {
+    from {
+        opacity: 0;
+        transform: scale(.2);
+    }
+}
+
+@keyframes p-slide {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+}
+
+@keyframes p-bar {
+    from {
+        transform: scaleY(var(--k));
+    }
+}
+
+@keyframes p-lit {
+    from {
+        opacity: .35;
+    }
+}
+
+@keyframes p-lit-box {
+    from {
+        fill: rgba(255, 255, 255, .04);
+        stroke: rgba(255, 255, 255, .2);
+    }
+}
+
+@keyframes p-run {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    92% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(312px);
+    }
+}
+
+/* ---------- pipeline on small screens: the stage stays pinned on top ---------- */
+@media (max-width: 900px) {
+    .pipe {
+        --sh: 44vh;
+        --sp: 3vh;
+        padding: 72px 20px 94px;
+    }
+
+    /* flex column instead of a grid: in a one-column grid the stage gets a row of its own,
+       and a sticky item can not move outside its own grid row, so it never stayed pinned */
+    .pipe-in {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pipe-stage {
+        order: -1;
+        top: 74px;
+        z-index: 3;
+    }
+
+    .stage-card {
+        padding: 10px 12px 8px;
+        border-radius: 18px;
+    }
+
+    .stage-body {
+        max-height: 200px;
+        margin: 0 auto;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+    .chip {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-demo {
+        display: none;
+    }
+
+    .demo-in {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .scan-view {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-grid,
+    .hero-sweep,
+    .hero-demo,
+    .bbox,
+    .chip,
+    .verdict .dot {
+        animation: none;
+    }
+
+    /* no sweeping: the hero face is simply shown lit, the demo jumps to its result */
+    .hero-demo.go .frame,
+    .scanner.run .scan-view {
+        animation: none;
+    }
+
+    .frame .lit {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .scanner.done .lit {
+        animation: none;
+    }
+}
+
+/* new sections: reduced motion shows the final state of every drawing */
+@media (prefers-reduced-motion: reduce) {
+
+    .pv *,
+    .pv {
+        animation: none !important;
+    }
+
+    .pstep,
+    .pn,
+    .pipe-steps::after {
+        transition: none;
+    }
+}
+
+/* ---------- Hamburger (menu hides under 900px, the 5 links no longer fit next to the buttons) ---------- */
+.burger {
+    display: none;
+    position: relative;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1.5px solid rgba(255, 255, 255, .28);
+    border-radius: var(--radius);
+    background: none;
+    cursor: pointer;
+}
+
+.burger:hover {
+    background: rgba(255, 255, 255, .08);
+}
+
+.burger:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.burger i {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform .25s, opacity .2s;
+}
+
+.burger i:nth-child(1) {
+    top: calc(50% - 7px);
+}
+
+.burger i:nth-child(2) {
+    top: calc(50% - 1px);
+}
+
+.burger i:nth-child(3) {
+    top: calc(50% + 5px);
+}
+
+.top.open .burger i:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.top.open .burger i:nth-child(2) {
+    opacity: 0;
+}
+
+.top.open .burger i:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+    .burger {
+        display: block;
+    }
+
+    .top.open {
+        background: rgba(10, 16, 26, .97);
+    }
+
+    .nav {
+        position: fixed;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 2px;
+        padding: 8px clamp(16px, 4vw, 48px) 18px;
+        background: rgba(10, 16, 26, .97);
+        border-top: 1px solid rgba(255, 255, 255, .08);
+        box-shadow: 0 24px 40px rgba(0, 0, 0, .4);
+        visibility: hidden;
+        opacity: 0;
+        translate: 0 -8px;
+        transition: opacity .2s, translate .2s, visibility .2s;
+    }
+
+    .top.open .nav {
+        visibility: visible;
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    .nav a {
+        padding: 14px 12px;
+        font-size: 16px;
+    }
+}
+
+/* ---------- Limits note ---------- */
+.limit-note {
+    max-width: 760px;
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--amber);
+    border-radius: 0 14px 14px 0;
+    background: #fff;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.limit-note b {
+    color: var(--ink);
+}
+
+/* ---------- Log in link inside the mobile menu (the header button is hidden under 420px) ---------- */
+.nav-login {
+    display: none;
+}
+
+@media (max-width: 420px) {
+    .nav-login {
+        display: block;
+    }
+}
+
+/* ---------- Link inside an FAQ answer ---------- */
+.faq details p a {
+    color: var(--teal);
+    font-weight: 600;
+}
+
+/* Limits section icons use the amber (caution) color */
+#limits .ic {
+    background: var(--amber);
+}
+
+/* ---------- Footer content ---------- */
+#faq {
+    padding-bottom: 78px;
+}
+
+.foot-in {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.foot-brand .logo {
+    color: #fff;
+}
+
+.foot-brand p {
+    max-width: 280px;
+    margin: 14px 0 0;
+}
+
+.foot-col h3 {
+    margin: 0 0 12px;
+    font: 700 13px 'Space Grotesk', sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.foot-col a {
+    display: block;
+    padding: 5px 0;
+    color: rgba(255, 255, 255, .65);
+    text-decoration: none;
+    transition: color .12s ease-out;
+}
+
+.foot-col a:hover {
+    color: var(--accent);
+}
+
+.foot-col a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.foot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    font-size: 13px;
+}
+
+.foot-note {
+    color: rgba(255, 255, 255, .5);
+    opacity: 1;
+}
+
+@media (max-width: 760px) {
+    .foot-in {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 24px;
+    }
+
+    .foot-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* ===== Dark override ===== */
+:root {
+    --page: #0A0A0B;
+    --muted: rgba(255, 255, 255, .62);
+    --surface: #131315;
+    --line: rgba(255, 255, 255, .08);
+}
+
+body {
+    background: #0A0A0B;
+    color: #fff;
+}
+
+.sec,
+.pipe,
+.demo,
+footer {
+    background-color: #0A0A0B;
+    box-shadow: inset 0 1px 0 var(--line), 0 -14px 40px rgba(0, 0, 0, .5);
+}
+
+#limits {
+    background: #0F0F11;
+}
+
+.sec h2,
+.c h3,
+.faq summary,
+.limit-note b {
+    color: #fff;
+}
+
+.c,
+.faq details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+}
+
+.limit-note {
+    background: var(--surface);
+}
+
+.faq summary::after,
+.faq details p a {
+    color: var(--accent);
+}
+
+.top.solid,
+.top.open {
+    background: rgba(10, 10, 11, .94);
+}
+
+.pn {
+    background: #0A0A0B;
+}
+
+.stage-card,
+.scan-view {
+    background: #111113;
+}
+
+@media (max-width: 900px) {
+    .nav {
+        background: rgba(10, 10, 11, .97);
+    }
+}
+
+/* 1) الجريد: transform بدل background-position */
+.hero-grid {
+    background: none;
+    animation: none;
+    overflow: hidden;
+}
+
+.hero-grid::before {
+    content: "";
+    position: absolute;
+    inset: -48px 0 0;
+    background-image:
+        linear-gradient(rgba(56, 214, 196, .09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 214, 196, .09) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridmove 12s linear infinite;
+    will-change: transform;
+}
+
+@keyframes gridmove {
+    to {
+        transform: translateY(48px);
+    }
+}
+
+/* 2) كارت الهيرو صغير (250px)، الـ rings مش باينة أصلاً */
+.hero-demo .node .ring {
+    display: none;
+}
+
+.frame {
+    contain: paint;
+}
+
+.nav a,
+.b {
+    transition-duration: .08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-grid::before {
+        animation: none;
+    }
+}
+
+:root {
+    --accent: #4ADE80;
+    --accent-rgb: 74, 222, 128;
+    --teal: #4ADE80;
+}

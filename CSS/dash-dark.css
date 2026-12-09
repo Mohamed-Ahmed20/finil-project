@@ -1,0 +1,667 @@
+/* ========== dash-dark.css: dark theme for the dashboard (load AFTER dash.css) ========== */
+
+:root {
+    color-scheme: dark;
+    --page: #0A0A0B;
+    --surface: #121214;
+    --surface-2: #1B1B1F;
+    --side-bg: #050506;
+    --text: #EDEDEF;
+    --muted: #9A9AA3;
+    --border: rgba(255, 255, 255, .14);
+    --field: rgba(255, 255, 255, .07);
+    --line: rgba(255, 255, 255, .09);
+    --accent: #38D6C4;
+    --teal: #38D6C4;
+    --ink: #061018;
+    --danger: #FF6B78;
+    --amber-ink: #FFC77A;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .35);
+}
+
+body.dash {
+    background: var(--page);
+    color: var(--text);
+}
+
+.main h1,
+.main h2,
+.main h3,
+.dlg h2 {
+    color: var(--text);
+}
+
+::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+/* ---------- Sidebar + logo ---------- */
+.side {
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, .06);
+}
+
+.side-label {
+    margin-top: 22px;
+}
+
+a.user {
+    color: inherit;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: background .12s ease-out;
+}
+
+a.user:hover {
+    background: rgba(255, 255, 255, .07);
+}
+
+a.user:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.burger {
+    background: var(--surface);
+}
+
+.b.line {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.b.line:hover {
+    background: var(--surface-2);
+    border-color: rgba(255, 255, 255, .32);
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, .09);
+    color: var(--text);
+}
+
+.icon-btn.danger:hover {
+    background: var(--bad-bg);
+    color: var(--danger);
+}
+
+/* ---------- Surfaces ---------- */
+.box,
+.stat,
+.hrow,
+.empty {
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+.empty {
+    border: 2px dashed rgba(255, 255, 255, .18);
+}
+
+.hrow:hover {
+    border-color: rgba(56, 214, 196, .45);
+}
+
+.stat-ic.neutral {
+    background: rgba(255, 255, 255, .08);
+    color: var(--text);
+}
+
+/* steps */
+.steps3 li {
+    background: rgba(255, 255, 255, .07);
+}
+
+.steps3 li span {
+    background: rgba(255, 255, 255, .12);
+    color: var(--text);
+}
+
+.steps3 li.is-active {
+    background: rgba(56, 214, 196, .18);
+    color: #fff;
+}
+
+/* drop zone */
+.drop {
+    border-color: rgba(255, 255, 255, .2);
+    background: rgba(255, 255, 255, .03);
+}
+
+.drop:hover {
+    border-color: var(--teal);
+    background: rgba(56, 214, 196, .08);
+}
+
+.drop.is-over {
+    border-color: var(--teal);
+    background: var(--ok-bg);
+}
+
+.drop-art {
+    color: #fff;
+}
+
+.msg-err {
+    background: var(--bad-bg);
+    color: #FFA4AD;
+}
+
+/* progress, gauge, meters */
+.progress,
+.meter {
+    background: rgba(255, 255, 255, .1);
+}
+
+.stages .dot {
+    border-color: rgba(255, 255, 255, .25);
+}
+
+.g-track {
+    stroke: rgba(255, 255, 255, .1);
+}
+
+.chips span {
+    border-color: rgba(56, 214, 196, .35);
+}
+
+/* tips */
+.tips {
+    border-color: rgba(255, 180, 84, .35);
+    background: linear-gradient(180deg, rgba(255, 180, 84, .1), var(--surface) 70%);
+}
+
+.note-low {
+    border-color: rgba(255, 180, 84, .4);
+}
+
+/* ---------- Filters ---------- */
+.search input {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.search input:focus {
+    background: var(--surface);
+}
+
+.seg {
+    background: var(--surface);
+}
+
+.seg button[aria-pressed="true"] {
+    background: rgba(56, 214, 196, .18);
+    color: #fff;
+}
+
+.sel select {
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9B6CC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center/18px no-repeat;
+    color: var(--text);
+}
+
+.sel option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* ---------- Dialogs + toasts ---------- */
+.dlg {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+.dlg::backdrop {
+    background: rgba(0, 0, 0, .65);
+}
+
+.toast {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+}
+
+/* ---------- Upload area ---------- */
+.drop {
+    gap: 8px;
+    padding: 64px 24px 56px;
+    border: 1.5px dashed rgba(255, 255, 255, .22);
+    border-radius: 20px;
+    background: radial-gradient(120% 90% at 50% 0%, rgba(56, 214, 196, .10), transparent 60%), rgba(255, 255, 255, .02);
+}
+
+.drop::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(56, 214, 196, .7), transparent);
+    opacity: 0;
+    pointer-events: none;
+    animation: scan 4s ease-in-out infinite;
+}
+
+@keyframes scan {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
+
+    15%,
+    85% {
+        opacity: .7;
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+.drop-ic {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: rgba(56, 214, 196, .12);
+    border: 1px solid rgba(56, 214, 196, .45);
+    box-shadow: 0 0 0 8px rgba(56, 214, 196, .06);
+    color: var(--accent);
+}
+
+.drop strong {
+    font-size: 21px;
+    color: var(--text);
+}
+
+.drop .drop-btn {
+    margin-top: 14px;
+    padding: 11px 22px;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    transition: box-shadow .15s;
+}
+
+.drop .drop-btn:hover {
+    box-shadow: 0 6px 18px rgba(56, 214, 196, .4);
+}
+
+.lim {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lim li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .03);
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.lim .i {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+}
+
+.lim b {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text);
+}
+
+/* ---------- Thumbnails (real video frames) ---------- */
+.thumb {
+    background: linear-gradient(160deg, #1C1C20, #0A0A0B);
+}
+
+.thumb img.cap {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    translate: none;
+    object-fit: cover;
+    opacity: 1;
+    filter: none;
+}
+
+.thumb.fake {
+    box-shadow: 0 0 0 2px rgba(255, 107, 120, .7);
+}
+
+@media (max-width: 760px) {
+    .lim {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drop::after {
+        animation: none;
+    }
+}
+
+/* drop zone is a div, not a label */
+.drop:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+/* .user span (dash.css) was also hitting the avatar */
+.user .avatar {
+    display: grid;
+    overflow: visible;
+    font: 700 14px 'Space Grotesk', sans-serif;
+    color: var(--accent);
+}
+
+/* ---------- Analyze layout: upload full width, tips row, recent full width ---------- */
+.cols {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.tip-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tips-more {
+    margin-top: 18px;
+}
+
+.recent {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+}
+
+.recent li {
+    margin: 0;
+}
+
+.recent button {
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .03);
+}
+
+.recent button:hover {
+    background: rgba(255, 255, 255, .07);
+    border-color: rgba(56, 214, 196, .4);
+}
+
+@media (max-width: 760px) {
+    .tip-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Wider workspace ---------- */
+:root {
+    --side-w: 232px;
+}
+
+main.main {
+    padding: 0 clamp(14px, 2vw, 32px) 48px;
+}
+
+.wrap {
+    max-width: 1680px;
+}
+
+.top {
+    padding: 20px 0 14px;
+}
+
+.stats {
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stack,
+.cols {
+    gap: 20px;
+}
+
+.box {
+    padding: 22px 24px;
+}
+
+@media (max-width: 900px) {
+    main.main {
+        padding: 0 14px 40px;
+    }
+}
+
+/* ---------- Collapsible sidebar (desktop) ---------- */
+.burger {
+    display: grid;
+}
+
+@media (min-width: 901px) {
+    body.side-closed .shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.side-closed .side {
+        display: none;
+    }
+}
+
+/* ---------- Sidebar toggle (same icon in both places) ---------- */
+.side-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.side-head .logo {
+    min-width: 0;
+}
+
+.side-x {
+    flex: none;
+    color: rgba(255, 255, 255, .6);
+}
+
+.side-x:hover {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.burger {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    transition: background .12s ease-out, color .12s ease-out;
+}
+
+.burger:hover {
+    background: rgba(255, 255, 255, .08);
+    color: var(--text);
+}
+
+@media (min-width: 901px) {
+    body:not(.side-closed) .burger {
+        display: none;
+    }
+}
+
+/* ---------- Toggle: logo opens, xmark closes ---------- */
+.burger {
+    width: 42px;
+    height: 42px;
+}
+
+.burger img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    margin: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.side-x .i {
+    width: 22px;
+    height: 22px;
+}
+
+/* ---------- Closed sidebar = slim rail, logo stays in the same spot and opens it ---------- */
+.shell {
+    transition: grid-template-columns .2s ease;
+}
+
+@media (min-width: 901px) {
+    body.side-closed {
+        --side-w: 80px;
+    }
+
+    body.side-closed .shell {
+        grid-template-columns: var(--side-w) minmax(0, 1fr);
+    }
+
+    body.side-closed .side {
+        display: flex;
+        overflow: hidden;
+    }
+
+    body.side-closed .logo-text,
+    body.side-closed .side-x,
+    body.side-closed .side-label,
+    body.side-closed .side-nav,
+    body.side-closed .side-foot {
+        display: none;
+    }
+
+    body.side-closed .logo {
+        cursor: pointer;
+    }
+
+    .burger {
+        display: none;
+    }
+}
+
+/* ---------- Sidebar: panel when open, bare icon rail when closed. Icons never move. ---------- */
+.logo-img {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+}
+
+.side {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    transition: background .2s ease, border-color .2s ease;
+}
+
+/* same box sizes in both states, so every icon keeps its x and y */
+.side-head {
+    height: 38px;
+}
+
+.side-label {
+    height: 16px;
+    margin: 16px 10px 6px;
+    overflow: hidden;
+    line-height: 16px;
+    white-space: nowrap;
+}
+
+.nav-item {
+    height: 44px;
+    padding: 0 12px 0 11px;
+}
+
+.side-link {
+    height: 38px;
+    padding: 0 12px 0 11px;
+}
+
+.user {
+    padding: 8px 0 8px 2px;
+}
+
+@media (min-width: 901px) {
+    body.side-closed {
+        --side-w: 70px;
+    }
+
+    body.side-closed .side {
+        background: transparent;
+        border-right-color: transparent;
+    }
+
+    body.side-closed .side-nav,
+    body.side-closed .side-foot {
+        display: grid;
+    }
+
+    body.side-closed .side-foot {
+        border-top-color: transparent;
+    }
+
+    /* labels turn into thin dividers, same height as before */
+    body.side-closed .side-label {
+        display: block;
+        color: transparent;
+        background: linear-gradient(rgba(255, 255, 255, .08), rgba(255, 255, 255, .08)) center / 100% 1px no-repeat;
+    }
+
+    body.side-closed .nav-t,
+    body.side-closed .user>div {
+        display: none;
+    }
+}
+
+/* fixed height: the name text was making the user row taller than the closed rail */
+.user {
+    height: 54px;
+    box-sizing: border-box;
+}
+
+/* ---------- Bottom icons are anchored to the bottom edge: they cannot move ---------- */
+.side {
+    padding-bottom: 140px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.side::-webkit-scrollbar {
+    display: none;
+}
+
+.side-foot {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    margin: 0;
+}
+
+@media (min-width: 901px) {
+    body.side-closed .side {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+}

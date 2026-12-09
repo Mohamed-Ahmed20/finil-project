@@ -1,0 +1,66 @@
+/* ========== style.css: global base, loaded first on EVERY page ==========
+   Only what is shared lives here: tokens, reset, body, headings, the logo.
+   Each page file (home.css, auth.css, dash.css) adds only its own page styles. */
+
+:root {
+    --bg: #FFFFFF;
+    --page: #F4F3EF;
+    --field: #F4F6FA;
+    --border: #D5DBE6;
+    --text: #0E1420;
+    --muted: #5B6880;
+    --accent: #38D6C4;
+    --teal: #0B7F73;
+    --ink: #06211E;
+    --danger: #D93636;
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: clip;
+}
+
+h1,
+h2 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* ---------- Brand logo (header, footer, sidebar, auth panel) ---------- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 700 19px 'Space Grotesk', sans-serif;
+    color: inherit;
+    text-decoration: none;
+}
+
+.logo-img {
+    display: block;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+/* ---------- Reduced motion (all pages) ---------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition-duration: .01s !important;
+    }
+}

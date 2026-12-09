@@ -1,0 +1,152 @@
+
+.support-wrap {
+    padding-top: 25px;
+    max-width: 1100px;
+}
+
+.support-intro {
+    text-align: center;
+    margin: 10px 0 28px;
+}
+
+.support-intro h2 {
+    color: var(--text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.support-intro p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+#support-form {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+#support-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#support-form label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#support-form input,
+#support-form select,
+#support-form textarea {
+    width: 100%;
+    padding: 14px;
+    background: var(--field);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+#support-form input:focus,
+#support-form select:focus,
+#support-form textarea:focus {
+    border-color: var(--accent);
+}
+
+#support-form input::placeholder,
+#support-form textarea::placeholder {
+    color: var(--muted);
+}
+
+#support-form select option {
+    background: #121214;
+    color: #EDEDEF;
+}
+
+#support-form textarea {
+    min-height: 170px;
+    resize: vertical;
+}
+
+#support-form button {
+    align-self: flex-start;
+    padding: 13px 24px;
+    background: var(--accent);
+    color: var(--ink);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity .2s, transform .2s;
+}
+
+#support-form button:hover {
+    opacity: .9;
+    transform: translateY(-2px);
+}
+
+.status {
+    color: var(--accent);
+    font-weight: 600;
+    text-align: center;
+}
+
+.faq {
+    max-width: 850px;
+    margin: 45px auto 30px;
+}
+
+.faq h2 {
+    color: var(--text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.faq details {
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.faq summary {
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faq details p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    #support-form {
+        padding: 20px;
+    }
+
+    .support-intro h2 {
+        font-size: 22px;
+    }
+
+    #support-form button {
+        width: 100%;
+    }
+}
